@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Geometric primitives</title>
+  <desc id="desc">A point, a line, a plane, and a three-dimensional volume arranged from left to right.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f8fb"/><stop offset="1" stop-color="#e7f1f5"/></linearGradient>
+    <linearGradient id="plane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#55b4c8" stop-opacity=".68"/><stop offset="1" stop-color="#2b7895" stop-opacity=".82"/></linearGradient>
+    <style>.label{font:700 28px Arial,sans-serif;fill:#102f3d}.sub{font:18px Arial,sans-serif;fill:#526b76}.edge{stroke:#17627d;stroke-width:5;fill:none;stroke-linecap:round;stroke-linejoin:round}.dash{stroke:#17627d;stroke-width:3;stroke-dasharray:10 10;fill:none}.dot{fill:#ef6a4c}.panel{fill:#fff;stroke:#c8d9e0;stroke-width:2}</style>
+  </defs>
+  <rect width="1200" height="620" rx="28" fill="url(#bg)"/>
+  <g transform="translate(40 65)"><rect class="panel" width="250" height="490" rx="22"/><circle class="dot" cx="125" cy="205" r="13"/><text class="label" x="125" y="375" text-anchor="middle">Point</text><text class="sub" x="125" y="410" text-anchor="middle">0 directions</text></g>
+  <g transform="translate(330 65)"><rect class="panel" width="250" height="490" rx="22"/><line class="edge" x1="45" y1="245" x2="205" y2="155"/><path fill="#17627d" d="M205 155l-23 3 12 21z"/><circle class="dot" cx="125" cy="200" r="8"/><text class="label" x="125" y="375" text-anchor="middle">Line</text><text class="sub" x="125" y="410" text-anchor="middle">1 direction</text></g>
+  <g transform="translate(620 65)"><rect class="panel" width="250" height="490" rx="22"/><path d="M38 265l78-134 103 70-78 134z" fill="url(#plane)" stroke="#17627d" stroke-width="4"/><line class="edge" x1="130" y1="235" x2="184" y2="126"/><path fill="#17627d" d="M184 126l-18 15 24 12z"/><text class="label" x="125" y="375" text-anchor="middle">Plane</text><text class="sub" x="125" y="410" text-anchor="middle">2 directions</text></g>
+  <g transform="translate(910 65)"><rect class="panel" width="250" height="490" rx="22"/><path d="M60 175l90-45 62 55-91 46zM60 175v105l61 56V231M121 231l91-46v105l-91 46" fill="#7fc5d3" fill-opacity=".48" stroke="#17627d" stroke-width="4"/><path class="dash" d="M60 280l91-46 61 56M151 130v104"/><text class="label" x="125" y="375" text-anchor="middle">Volume</text><text class="sub" x="125" y="410" text-anchor="middle">3 directions</text></g>
+</svg>

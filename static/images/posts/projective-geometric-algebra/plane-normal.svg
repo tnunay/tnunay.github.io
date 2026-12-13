@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">Plane, normal vector, and offset</title>
+  <desc id="desc">A translucent plane contains point x. A normal vector n is perpendicular to it, and a dashed segment shows the offset from the origin.</desc>
+  <defs>
+    <linearGradient id="plane" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#82cbd8" stop-opacity=".72"/><stop offset="1" stop-color="#2e7e99" stop-opacity=".82"/></linearGradient>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#17627d"/></marker>
+    <marker id="arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#e76145"/></marker>
+    <style>.axis{stroke:#91a7b0;stroke-width:3;marker-end:url(#arrow-blue)}.normal{stroke:#e76145;stroke-width:7;marker-end:url(#arrow-red)}.label{font:700 28px Arial,sans-serif;fill:#102f3d}.note{font:22px Arial,sans-serif;fill:#526b76}.math{font:italic 26px Georgia,serif;fill:#173f52}</style>
+  </defs>
+  <rect width="1200" height="620" rx="28" fill="#f3f8fa"/>
+  <g transform="translate(70 45)">
+    <line class="axis" x1="590" y1="515" x2="1030" y2="515"/><line class="axis" x1="590" y1="515" x2="590" y2="35"/><line class="axis" x1="590" y1="515" x2="420" y2="570"/>
+    <path d="M235 355L520 125L945 260L660 490Z" fill="url(#plane)" stroke="#17627d" stroke-width="5"/>
+    <text class="label" x="850" y="325">plane π</text>
+    <circle cx="590" cy="295" r="13" fill="#102f3d"/><text class="label" x="612" y="285">x</text>
+    <line class="normal" x1="590" y1="295" x2="590" y2="52"/><text class="label" x="615" y="78">n</text>
+    <line x1="590" y1="515" x2="590" y2="295" stroke="#e76145" stroke-width="4" stroke-dasharray="11 10"/>
+    <path d="M590 320h32v-32" fill="none" stroke="#fff" stroke-width="4"/>
+    <circle cx="590" cy="515" r="10" fill="#17627d"/><text class="label" x="550" y="555">O</text>
+    <text class="note" x="610" y="425">offset set by d</text>
+    <text class="math" x="745" y="535">nᵀx + d = 0</text>
+  </g>
+</svg>

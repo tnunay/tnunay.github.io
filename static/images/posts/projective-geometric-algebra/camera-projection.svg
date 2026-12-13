@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">Pinhole camera projection</title><desc id="desc">A viewing ray joins camera centre C to world point X and intersects the image plane at image point x.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6z" fill="#17627d"/></marker><style>.head{font:700 29px Arial,sans-serif;fill:#102f3d}.txt{font:21px Arial,sans-serif;fill:#526b76}.ray{stroke:#e76145;stroke-width:6;fill:none}.axis{stroke:#78919c;stroke-width:3;marker-end:url(#a)}.plane{fill:#55b4c8;fill-opacity:.52;stroke:#17627d;stroke-width:4}.camera{fill:#173f52;stroke:#102f3d;stroke-width:3}</style></defs>
+  <rect width="1200" height="700" rx="28" fill="#f3f8fa"/>
+  <g transform="translate(60 55)">
+    <path class="plane" d="M430 70l90 40v420l-90-40z"/><text class="head" x="475" y="565" text-anchor="middle">image plane π<tspan baseline-shift="sub" font-size="18">img</tspan></text>
+    <path class="camera" d="M95 255h110v90H95zM205 275l70-45v140l-70-45z"/><circle cx="275" cy="300" r="11" fill="#ef6a4c"/><text class="head" x="275" y="410" text-anchor="middle">camera centre C</text>
+    <line class="ray" x1="275" y1="300" x2="960" y2="145"/><circle cx="960" cy="145" r="16" fill="#ef6a4c"/><text class="head" x="988" y="140">world point X</text>
+    <circle cx="470" cy="256" r="14" fill="#17627d"/><text class="head" x="495" y="245">image point x</text>
+    <text class="txt" x="660" y="205">L = C ∨ X</text><text class="txt" x="535" y="330">x = L ∧ π<tspan baseline-shift="sub" font-size="15">img</tspan></text>
+    <line class="axis" x1="275" y1="300" x2="275" y2="90"/><line class="axis" x1="275" y1="300" x2="595" y2="450"/>
+  </g>
+</svg>

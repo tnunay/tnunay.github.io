@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-labelledby="title desc">
+  <title id="title">PGA operations</title><desc id="desc">Planes meet in a line and a line meets a plane in a point; joins reverse the sequence, while a motor moves every object.</desc>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6z" fill="#17627d"/></marker><marker id="r" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6z" fill="#e76145"/></marker><style>.head{font:700 30px Arial,sans-serif;fill:#102f3d}.txt{font:21px Arial,sans-serif;fill:#526b76}.box{fill:#fff;stroke:#c9dae1;stroke-width:2}.blue{stroke:#17627d;stroke-width:5;fill:none}.arr{stroke:#17627d;stroke-width:4;marker-end:url(#a)}.back{stroke:#e76145;stroke-width:4;marker-end:url(#r)}.red{fill:#e76145}.plane{fill:#55b4c8;fill-opacity:.55;stroke:#17627d;stroke-width:4}</style></defs>
+  <rect width="1200" height="720" rx="28" fill="#f3f8fa"/>
+  <text class="head" x="185" y="58" text-anchor="middle">Meet ∧</text><text class="head" x="1015" y="58" text-anchor="middle">Join ∨</text>
+  <g transform="translate(55 95)"><rect class="box" width="1090" height="470" rx="25"/>
+    <g transform="translate(70 65)"><path class="plane" d="M0 120l125-75 120 70-125 75z"/><path d="M15 55l120 70 115-70" fill="#7fc5d3" fill-opacity=".45" stroke="#17627d" stroke-width="4"/><text class="head" x="125" y="250" text-anchor="middle">planes</text></g>
+    <g transform="translate(420 65)"><line class="blue" x1="20" y1="160" x2="240" y2="55"/><circle cx="130" cy="108" r="8" class="red"/><text class="head" x="130" y="250" text-anchor="middle">line</text></g>
+    <g transform="translate(795 65)"><circle cx="125" cy="110" r="18" class="red"/><text class="head" x="125" y="250" text-anchor="middle">point</text></g>
+    <line class="arr" x1="325" y1="190" x2="435" y2="190"/><text class="txt" x="380" y="165" text-anchor="middle">∧</text><line class="arr" x1="705" y1="190" x2="815" y2="190"/><text class="txt" x="760" y="165" text-anchor="middle">∧</text>
+    <path class="back" d="M815 360H705"/><text class="txt" x="760" y="400" text-anchor="middle">∨</text><path class="back" d="M435 360H325"/><text class="txt" x="380" y="400" text-anchor="middle">∨</text>
+  </g>
+  <rect x="295" y="610" width="610" height="70" rx="35" fill="#173f52"/><text x="600" y="654" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#fff">motor: X′ = M X M̃</text>
+</svg>

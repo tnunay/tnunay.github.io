@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Signed volume from three vectors</title>
+  <desc id="desc">Vectors a, b, and c form the edges of a translucent parallelepiped whose signed volume is a dot b cross c.</desc>
+  <defs>
+    <marker id="arrow-a" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#17627d"/></marker>
+    <marker id="arrow-b" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#e76145"/></marker>
+    <marker id="arrow-c" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#6f8f3d"/></marker>
+    <style>.edge{stroke:#17627d;stroke-width:4;fill:none;stroke-linejoin:round}.hidden{stroke:#78919c;stroke-width:3;stroke-dasharray:10 9;fill:none}.va{stroke:#17627d;stroke-width:8;marker-end:url(#arrow-a)}.vb{stroke:#e76145;stroke-width:8;marker-end:url(#arrow-b)}.vc{stroke:#6f8f3d;stroke-width:8;marker-end:url(#arrow-c)}.label{font:700 28px Arial,sans-serif;fill:#102f3d}.math{font:italic 27px Georgia,serif;fill:#173f52}</style>
+  </defs>
+  <rect width="1200" height="650" rx="28" fill="#f3f8fa"/>
+  <g transform="translate(70 35)">
+    <path d="M170 470L560 470L800 330L410 330Z" fill="#55b4c8" fill-opacity=".30"/>
+    <path d="M410 330L800 330L800 90L410 90Z" fill="#55b4c8" fill-opacity=".42"/>
+    <path d="M560 470L800 330L800 90L560 230Z" fill="#55b4c8" fill-opacity=".55"/>
+    <path class="edge" d="M170 470L560 470L800 330L410 330ZM410 330V90L800 90V330M560 470V230L800 90M560 230L170 230V470M170 230L410 90"/>
+    <path class="hidden" d="M170 470L410 330M170 230L560 230"/>
+    <line class="va" x1="170" y1="470" x2="540" y2="470"/><text class="label" x="355" y="515">a</text>
+    <line class="vb" x1="170" y1="470" x2="395" y2="340"/><text class="label" x="255" y="375">b</text>
+    <line class="vc" x1="170" y1="470" x2="170" y2="245"/><text class="label" x="130" y="350">c</text>
+    <text class="label" x="600" y="205">signed volume V</text>
+    <text class="math" x="610" y="565">V = a · (b × c)</text>
+  </g>
+</svg>

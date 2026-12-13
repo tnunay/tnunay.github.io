@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-labelledby="title desc">
+  <title id="title">Parametric line from a point and direction</title>
+  <desc id="desc">A line passes through point p. A direction vector v points along the line, and x of t marks another point reached from p by t times v.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#17627d"/></marker>
+    <marker id="arrow-red" markerWidth="12" markerHeight="12" refX="10" refY="4" orient="auto"><path d="M0 0L10 4L0 8z" fill="#e76145"/></marker>
+    <style>.axis{stroke:#91a7b0;stroke-width:3;marker-end:url(#arrow-blue)}.grid{stroke:#dbe6ea;stroke-width:2}.line{stroke:#17627d;stroke-width:7;stroke-linecap:round}.vector{stroke:#e76145;stroke-width:7;marker-end:url(#arrow-red)}.label{font:700 28px Arial,sans-serif;fill:#102f3d}.note{font:22px Arial,sans-serif;fill:#526b76}.math{font:italic 27px Georgia,serif;fill:#173f52}</style>
+  </defs>
+  <rect width="1200" height="600" rx="28" fill="#f3f8fa"/>
+  <g transform="translate(75 45)">
+    <g class="grid"><path d="M0 100h1040M0 200h1040M0 300h1040M0 400h1040"/><path d="M120 0v500M320 0v500M520 0v500M720 0v500M920 0v500"/></g>
+    <line class="axis" x1="70" y1="430" x2="1020" y2="430"/><line class="axis" x1="120" y1="480" x2="120" y2="20"/>
+    <line class="line" x1="105" y1="405" x2="950" y2="95"/>
+    <circle cx="355" cy="313" r="13" fill="#17627d"/><text class="label" x="322" y="360">p</text>
+    <circle cx="720" cy="179" r="13" fill="#e76145"/><text class="label" x="740" y="167">x(t)</text>
+    <line class="vector" x1="355" y1="313" x2="585" y2="229"/><text class="label" x="465" y="225">v</text>
+    <path d="M355 390H720" stroke="#78919c" stroke-width="3" stroke-dasharray="8 8"/><text class="note" x="537" y="422" text-anchor="middle">distance along the line depends on t</text>
+    <text class="math" x="700" y="495">x(t) = p + tv</text>
+  </g>
+</svg>
