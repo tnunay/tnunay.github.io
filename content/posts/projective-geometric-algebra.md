@@ -5,7 +5,7 @@ author: "Hilton Tnunay"
 description: "A casual introduction to projective geometric algebra for electrical-engineering students."
 summary: "Planes, lines, points, and rigid motions in one algebraic language—and a short look at why it is useful in computer vision."
 tags: ["projective geometric algebra", "geometry", "linear algebra", "computer vision"]
-draft: true
+draft: false
 math: true
 showToc: true
 disableAnchoredHeadings: false
