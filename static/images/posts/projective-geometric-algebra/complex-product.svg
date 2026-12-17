@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+  <title id="title">Complex multiplication rotates a vector</title>
+  <desc id="desc">A complex plane shows z2, the unit complex number z1 as a rotation angle, and the resulting vector z3 equal to z1 times z2.</desc>
+  <defs>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6z" fill="#17627d"/></marker>
+    <marker id="arrow-red" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L8 3L0 6z" fill="#e76145"/></marker>
+    <style>
+      .axis{stroke:#78919c;stroke-width:3}
+      .grid{stroke:#d7e3e8;stroke-width:2}
+      .blue{stroke:#17627d;stroke-width:7;marker-end:url(#arrow-blue)}
+      .red{stroke:#e76145;stroke-width:7;marker-end:url(#arrow-red)}
+      .txt{font:22px Arial,sans-serif;fill:#173541}
+      .head{font:700 30px Arial,sans-serif;fill:#102f3d}
+    </style>
+  </defs>
+  <rect width="1200" height="650" rx="28" fill="#f4f8fb"/>
+  <g transform="translate(90 50)">
+    <g class="grid">
+      <path d="M100 0v520M200 0v520M300 0v520M400 0v520M500 0v520M600 0v520M700 0v520M800 0v520M900 0v520"/>
+      <path d="M0 60h980M0 160h980M0 260h980M0 360h980M0 460h980"/>
+    </g>
+    <line class="axis" x1="0" y1="360" x2="1010" y2="360"/>
+    <line class="axis" x1="180" y1="520" x2="180" y2="0"/>
+    <text class="txt" x="990" y="398">Re</text>
+    <text class="txt" x="200" y="28">Im</text>
+    <line class="blue" x1="180" y1="360" x2="610" y2="245"/>
+    <circle cx="610" cy="245" r="9" fill="#17627d"/>
+    <text class="head" x="635" y="240">z₂</text>
+    <line class="red" x1="180" y1="360" x2="445" y2="75"/>
+    <circle cx="445" cy="75" r="9" fill="#e76145"/>
+    <text class="head" x="470" y="72">z₃ = z₁z₂</text>
+    <path d="M296 329 A120 120 0 0 0 262 271" fill="none" stroke="#e76145" stroke-width="4" stroke-dasharray="9 7" marker-end="url(#arrow-red)"/>
+    <text class="txt" x="270" y="304">θ</text>
+    <text class="txt" x="720" y="475">z₁ = cosθ + i sinθ</text>
+    <text class="txt" x="720" y="510">multiply = rotate z₂ into z₃</text>
+  </g>
+</svg>

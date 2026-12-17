@@ -3,8 +3,8 @@ title: "Let's know a bit about projective geometry algebra"
 date: 2026-12-13
 author: "Hilton Tnunay"
 description: "A casual introduction to projective geometric algebra for electrical-engineering students."
-summary: "Planes, lines, points, and rigid motions in one algebraic language—and a short look at why it is useful in computer vision."
-tags: ["projective geometric algebra", "geometry", "linear algebra", "computer vision"]
+summary: "Planes, lines, points, and rigid motions in one algebraic language—with a concrete robotics example."
+tags: ["projective geometric algebra", "geometry", "linear algebra", "robotics"]
 draft: false
 math: true
 showToc: true
@@ -15,11 +15,13 @@ cover:
     hiddenInSingle: true
 ---
 
-The topic in I want to share in this article is **projective geometric algebra**, or **PGA** for short. The main idea is quite simple: we want an easier way to describe points, lines, planes, and motion without changing tools every few steps.
+It is been a while since I wrote an non-scientific article. I want to share a topic that I have been learning recently, which I thought will help people (at least me) formulate problems in computer vision and robotics in a more intuitive way (or more complicated maybe :D).
 
-This article is not a full (read: formal) course. Think of it as a first look at PGA. If you already know vectors, matrices, complex numbers, and basic linear algebra, you have enough background to follow along. We will focus on what PGA is trying to do and why it can be useful in robotics and computer vision.
+The topic I want to share in this post is **projective geometric algebra**, or **PGA** for short. The main idea is quite simple: we want an easier way to describe points, lines, planes, and motion without changing tools every few steps.
 
-## 1. Let's start with why
+This post is not a full (read: formal) course. Think of it as a first look at PGA. If you already know vectors, matrices, complex numbers, and basic linear algebra, you have enough background to follow along. We will focus on what PGA is trying to do and why it can be useful in robotics and computer vision.
+
+## 1. Let's start with the why
 
 Imagine that we are making a program that needs to:
 
@@ -29,9 +31,9 @@ Imagine that we are making a program that needs to:
 4. rotate and translate the result; and
 5. test whether a measured point lies on the original plane.
 
-Well, standard linear algebra can do all of this. The annoying part is that we may need a different tool for each step: a linear system here, a cross product there, then a $4\times4$ transformation matrix, followed by another formula to check whether a point lies on a plane, etc. It is great if it succeeds. If it is not, ciao! :D
+Well, standard linear algebra can do all of this. But, the annoying part is that we may need a different tool for each step: *a linear system* here, *a cross product* there, then a *$4\times4$ transformation matrix*, followed by another formula to check whether a point lies on a plane, etc. It is great if it we do it carefully and succeed. Otherwise, ciao!
 
-PGA asks a different question:
+In PGA, we ask a different question:
 
 > Can we simply manipulate (in a good term ofc) points, lines, planes, intersections, and motion into one algebra, using operations that still look like the geometry we have in mind?
 
@@ -54,9 +56,9 @@ $$
 
 ![A line described by a point and a direction vector](/images/posts/projective-geometric-algebra/line-parametric.svg)
 
-*Starting at $\mathbf p$, changing $t$ moves the point $\mathbf x(t)$ forward or backward along $\mathbf v$.*
+*The line starts at $\mathbf p$, and changing $t$ moves the point $\mathbf x(t)$ forward or backward along $\mathbf v$.*
 
-A plane with normal $\mathbf n=(a,b,c)^\mathsf T$ is
+Ok, after looking at lines, let's look at planes. A plane is a flat surface that extends infinitely in two directions. Classically, we can describe it using a normal vector and an offset from the origin. A plane with normal $\mathbf n=(a,b,c)^\mathsf T$ is
 
 $$
 \mathbf n^\mathsf T\mathbf x+d=0,
@@ -72,7 +74,7 @@ $$
 
 *The normal vector $\mathbf n$ is perpendicular to the plane. The value $d$ sets the plane's offset from the origin.*
 
-A volume is a region enclosed by surfaces. If three vectors $\mathbf a,\mathbf b,\mathbf c$ form a box-like shape, its signed volume is given by the scalar triple product
+Now, let's look at volumes. A volume is a region enclosed by surfaces. If three vectors $\mathbf a,\mathbf b,\mathbf c$ form a box-like shape, its signed volume is given by the scalar triple product
 
 $$
 V=\mathbf a\cdot(\mathbf b\times\mathbf c)=\det[\mathbf a\;\mathbf b\;\mathbf c].
@@ -84,29 +86,29 @@ $$
 
 These formulas work very well. But, look at how many tools we have already used: a **line equation**, a **dot product**, a **cross product**, and a **determinant**. They describe related geometric ideas, but the connection is not always clear from the notation.
 
-Projective geometry adds one useful trick: **homogeneous coordinates**. Instead of writing a point only as $(x,y,z)$, we write
+Projective geometry adds one useful trick: **homogeneous coordinates**, introduced by August Ferdinand Möbius in 1827 via his work *Der barycentrische Calcul* or *The barycentric calculus*. Instead of writing a point only as $(x,y,z)$, we may write
 
 $$
 (x,y,z,1)\sim(\lambda x,\lambda y,\lambda z,\lambda),\qquad \lambda\ne0.
 $$
-
-See this: multiplying all four numbers by the same nonzero value does not change the point. If the last number $\lambda$ is zero, the coordinates represent a direction, sometimes called a point at infinity. This lets us handle parallel lines without making them a special case. We'll see this later.
+Here, $\sim$ means "represents the same point as" by the way. The last number $\lambda$ is called the **homogeneous coordinate**. It is a scale factor that does not change the represented point.multiplying all four numbers by the same nonzero value does not change the point. If the last number $\lambda$ is zero, the coordinates represent a direction, sometimes called a point at infinity. This lets us handle parallel lines without making them a special case. We'll see this later.
 
 ## 3. Complex numbers were already doing geometry
 
-If you study electrical engineering, you have probably used this everywhere
+If you study electrical engineering (or engineering in general?), you have probably used this notation before:
 
 $$
 z=a+bi,\qquad i^2=-1.
 $$
 
-We can treat $z$ as two real numbers, but we can also draw it as an arrow in a plane. Two principles: adding complex numbers adds arrows; multiplying them combines a change in size with a rotation:
+We can treat $z$ as two real numbers, but we can also draw it as an arrow in a plane. Two principles: adding complex numbers adds arrows (or we can also say translating something); multiplying them combines a change in size with a rotation. In polar form, we can write
 
 $$
-z=r(\cos\theta+i\sin\theta)=re^{i\theta}.
+z=r(\cos\theta+i\sin\theta)=re^{i\theta},
 $$
+where $a=r\cos\theta$ and $b=r\sin\theta$. The number $r$ is the arrow's length, and $\theta$ is its angle from the positive real axis.
 
-Multiplying by $e^{i\phi}$ rotates the arrow by $\phi$. Here we see that one algebraic operation has a direct geometric meaning.
+Multiplying a complex number by $e^{i\phi}$ rotates the arrow by $\phi$. Here we see that one algebraic operation has a direct geometric meaning.
 
 ![Complex multiplication as a planar rotation](/images/posts/projective-geometric-algebra/complex-plane.svg)
 
@@ -124,7 +126,7 @@ $$
 \lVert\mathbf u\rVert=\sqrt{(3/5)^2+(4/5)^2}=1.
 $$
 
-So a unit vector gives us a direction without adding any extra scale.
+So, a unit vector gives us a direction without adding any extra scale.
 
 The usual 2D basis vectors $\mathbf e_1=(1,0)$ and $\mathbf e_2=(0,1)$ are both unit vectors, and they are perpendicular to each other. On the complex plane, $\mathbf e_1$ points along the real axis and represents $1+0i=1$. Meanwhile, $\mathbf e_2$ points along the imaginary axis and represents $0+1i=i$.
 
@@ -141,7 +143,7 @@ $$
 
 where we used $i^2=-1$ in the last step.
 
-For $\mathbf e_1$ and $\mathbf e_2$, the calculation is simply
+For unit vectors $\mathbf e_1$ and $\mathbf e_2$, the calculation is simply
 
 $$
 (1+0i)(0+1i)=i.
@@ -155,13 +157,13 @@ $$
 
 So the complex-number form $z=a+bi$ already tells us what the multiplication means.
 
-In vector form, we can do unit multiplication with extra caution:
+In vector form, we can do complex number multiplication with extra caution:
 
 $$
 \begin{bmatrix} a \cr b \end{bmatrix} \circledast \begin{bmatrix} c \cr d \end{bmatrix} := \begin{bmatrix} a & -b \cr b & a \end{bmatrix} \begin{bmatrix} c \cr d \end{bmatrix}.
 $$
 
-The symbol $\circledast$ is a reminder that this is **complex multiplication in vector form**, not the usual multiplication of two column vectors. We first turn the left vector into the complex-multiplication matrix.
+The symbol $\circledast$ is a notation for **complex multiplication in vector form**, not the usual multiplication of two column vectors. We first turn the left vector into the complex-multiplication matrix.
 
 For $\mathbf e_1=(1,0)$ and $\mathbf e_2=(0,1)$,
 
@@ -175,13 +177,33 @@ $$
 \begin{aligned} \mathbf e_2\circledast\mathbf e_2 &= \begin{bmatrix} 0 & -1 \cr 1 & 0 \end{bmatrix} \begin{bmatrix} 0 \cr 1 \end{bmatrix} \cr &= \begin{bmatrix} -1 \cr 0 \end{bmatrix} = -\mathbf e_1. \end{aligned}
 $$
 
-The second matrix is also the familiar $90^\circ$ rotation matrix. Applying it twice gives a $180^\circ$ rotation, which is another way to see why $i^2=-1$.
+If you are familiar with linear algebra, you might recognize that matrix $\begin{bmatrix} 0 & -1 \cr 1 & 0 \end{bmatrix}$ is the standard matrix for a $90^\circ$ rotation. Applying it twice gives a $180^\circ$ rotation, which is another way to see why $i^2=-1$.
 
-## 4. The holy grail
+More generally, we can write the multiplication of a unit complex number $z_1=\cos\theta+\sin\theta i$ with a vector $z_2=a_2+b_2i$ as
+
+$$
+z_3 = z_1\circledast z_2 = (\cos\theta+i\sin\theta)(a_2+b_2i) = ( a_2\cos\theta-b_2\sin\theta)+( a_2\sin\theta+b_2\cos\theta)i,
+$$
+
+or in matrix form,
+
+$$
+z_3 = z_1\circledast z_2 = \begin{bmatrix} \cos\theta & -\sin\theta \cr \sin\theta & \cos\theta \end{bmatrix} \begin{bmatrix} a_2 \cr b_2 \end{bmatrix}=\begin{bmatrix} a_2 \cos\theta-b_2\sin\theta \cr b_2\cos\theta+a_2\sin\theta \end{bmatrix}.
+$$
+
+We can draw the result as a rotated vector. The same multiplication works for any vector, not just the basis vectors. This is why complex numbers are so useful for 2D rotations.
+
+![Complex multiplication rotates $z_2$ into $z_3$](/images/posts/projective-geometric-algebra/complex-product.svg)
+
+*Multiplying $z_2$ by the unit complex number $z_1$ rotates it through the angle $\theta$, giving $z_3=z_1z_2$.*
+
+
+
+## 4. The holy grail(s)
 
 Okay, we have talked about ordinary geometry and complex numbers. Now we are ready for the main part: how can we put scalars, directions, planes, volumes, and their operations into one algebra?
 
-Let's do it in five small parts. The notation may look new, but the ideas behind it are still the geometry that we already know.
+Let's do it in five small parts. The notation may look new, but the ideas behind it are still the geometry that we already know (I promise).
 
 ### Part I: grades
 
@@ -214,17 +236,17 @@ Swapping $\mathbf a$ and $\mathbf b$ flips the sign. If both vectors point in th
 
 *A grade tells us how many directions are combined: zero for a scalar, one for a vector, two for a bivector, and three for a trivector.*
 
-We do not always need to keep these grades separate. We can put several of them into one object:
+We do not always need to keep these grades separate. As in complex number, where we combine a real part and an imaginary part into one object, *why not putting several objects into one object*? In PGA, we can write
 
 $$
-M=\alpha+\mathbf a+B+\beta I,
+M=\alpha+\mathbf a+B+\beta I.
 $$
 
 Here, $\alpha$ is the scalar part, $\mathbf a$ is the vector part, $B$ is the bivector part, and $\beta I$ is the trivector part.
 
 We call this mix a **multivector**. The idea is not too far from $a+bi$. A complex number stores a real part and an imaginary part together. A multivector does something similar, but it can store several grades.
 
-There is one small warning here. The grade stays the same, but its geometric meaning depends on the model that we use. In ordinary 3D algebra, a trivector represents a volume. In the **dual 3D PGA model** that we will use below, planes are vectors, lines are bivectors, and points are trivectors. It sounds strange at first, but we will write each of them explicitly later.
+There is one small warning here. The grade stays the same, but its geometric meaning depends on the model that we use. In ordinary 3D algebra, a trivector represents a volume. In the **dual 3D PGA model** that we will use below, planes are vectors, lines are bivectors, and points are trivectors. *What? How the hell it can be like that?* It sounds strange at first, but we will write each of them explicitly later.
 
 ### Part II: operations
 
@@ -240,9 +262,47 @@ $$
 \text{line}\wedge\text{plane}=\text{point}.
 $$
 
+Let's make this concrete. A Cartesian plane
+
+$$
+ax+by+cz+d=0
+$$
+
+is represented in PGA by
+
+$$
+\pi=d\mathbf e_0+a\mathbf e_1+b\mathbf e_2+c\mathbf e_3.
+$$
+
+For the three coordinate planes $x=0$, $y=0$, and $z=h$, this gives
+
+$$
+\pi_x=\mathbf e_1,\qquad
+\pi_y=\mathbf e_2,\qquad
+\pi_h=-h\mathbf e_0+\mathbf e_3.
+$$
+
+The first two planes meet along the $z$-axis. Their product is a grade-2 element, so it is a line:
+
+$$
+L_z=\pi_x\wedge\pi_y
+=\mathbf e_1\wedge\mathbf e_2
+=\mathbf e_{12}.
+$$
+
+Now intersect that line with the horizontal plane $z=h$:
+
+$$
+P_h=L_z\wedge\pi_h
+=\mathbf e_{12}\wedge(-h\mathbf e_0+\mathbf e_3)
+=\mathbf e_{123}+h\mathbf e_{021}.
+$$
+
+This grade-3 element represents the point $(0,0,h)$. So the short rule above is not just a slogan: two PGA plane vectors produce a line bivector, and that line bivector combined with a third plane vector produces a point trivector.
+
 #### The join
 
-The join, written $A\vee B$, asks the opposite question: what is the smallest geometric object that contains both inputs?
+The join, written $A\vee B$, asks the opposite question: *what is the smallest geometric object that contains both inputs?*
 
 $$
 \text{point}\vee\text{point}=\text{line},
@@ -254,14 +314,14 @@ For example, two points define a line. A line and a point outside that line defi
 
 #### The geometric product
 
-Now we meet the operation that gives **geometric algebra** its name. For two vectors $\mathbf a$ and $\mathbf b$, the geometric product is
+Now, we meet the operation that gives **geometric algebra** its name. For two multivectors $\mathbf a$ and $\mathbf b$, the geometric product is
 
 $$
 \mathbf a\mathbf b
 =\mathbf a\cdot\mathbf b+\mathbf a\wedge\mathbf b.
 $$
 
-See what happened? One multiplication gives us two familiar pieces. The dot-product part contains length and angle information, while the wedge-product part contains the oriented area between the vectors:
+See what happened? **One multiplication gives us two familiar pieces**. The **dot-product** part contains length and angle information, while the **wedge-product** part contains the oriented area between the multivectors. In 3D, we can write the dot and wedge products in terms of the geometric product:
 
 $$
 \mathbf a\cdot\mathbf b
@@ -273,7 +333,9 @@ $$
 
 The wedge product is also not limited to 3D. This is useful because the cross product that we usually learn only has its familiar vector form in three dimensions.
 
-#### Moving objects
+*Can this geometric product be used to multiply bivectors, trivectors, or multivectors?* Yes. *Can I multiply vectors with trivectors?* Yes. *Can I multiply bivectors with trivectors?* Yes. So basically, the geometric product can be used to multiply any two multivectors. The geometric product is defined for any multivectors. The result may contain several grades, but the same geometric meaning still applies: the dot-product part measures size and angle, while the wedge-product part measures the oriented area or volume between them.
+
+#### Example: Moving objects
 
 What if we want to move an object? We can write reflections, rotations, translations, and screw motions using the same pattern:
 
@@ -281,7 +343,15 @@ $$
 X'=MX\widetilde M.
 $$
 
-We call $M$ a **motor**. If you have seen unit dual quaternions, a motor is closely related to them. To combine two motions, we multiply their motors. The nice part is that the same form can move a point, a line, or a plane. We do not need one transformation rule for each type of object.
+We call $M$ a **motor**. Motors are multivectors that represent rigid motions. The tilde $\widetilde M$ is the **reverse** of $M$, which is like a conjugate. The sandwich form $MX\widetilde M$ moves the object $X$ using the motion $M$. The same form works for points, lines, and planes.
+
+For example, motor
+$$M=\cos\frac{\theta}{2}+\sin\frac{\theta}{2}\mathbf e_{12},$$
+or in matrix form
+$$M=\begin{bmatrix}\cos\frac{\theta}{2} & -\sin\frac{\theta}{2} \cr \sin\frac{\theta}{2} & \cos\frac{\theta}{2}\end{bmatrix},$$
+rotates a point, line, or plane by $\theta$ around the $z$-axis. The same motor can also rotate a line or a plane around the $z$-axis. The same form works for all of them.
+
+If you have seen unit dual quaternions, a motor is closely related to them. To combine two motions, we multiply their motors. The nice part is that the same form can move a point, a line, or a plane. We do not need one transformation rule for each type of object.
 
 ![Meet, join, and rigid transformation operations](/images/posts/projective-geometric-algebra/operations.svg)
 
@@ -289,7 +359,7 @@ We call $M$ a **motor**. If you have seen unit dual quaternions, a motor is clos
 
 ### Part III: the formal definition
 
-Okay, now for the formal bit (a small one, I promise :D).
+Okay, now for the formal bit (a small one, I promise again :D). We have seen the objects and the operations. Let's now write down the rules that define the algebra.
 
 For 3D Euclidean geometry, PGA uses four basis vectors:
 
@@ -297,7 +367,7 @@ $$
 \{\mathbf e_0,\mathbf e_1,\mathbf e_2,\mathbf e_3\}
 $$
 
-They follow these rules:
+The rules are
 
 $$
 \mathbf e_1^2=\mathbf e_2^2=\mathbf e_3^2=1,
@@ -305,7 +375,7 @@ $$
 \mathbf e_0^2=0,
 $$
 
-The first three behave like ordinary perpendicular unit directions. The unusual one is $\mathbf e_0$, whose square is zero. We will use it to include position and translation.
+The first three behave like the perpendicular unit directions that we already know. The unusual one is $\mathbf e_0$, whose square is zero. We use $\mathbf e_0$ to keep track of position and translation.
 
 For two different perpendicular basis vectors, changing their order changes the sign:
 
@@ -314,9 +384,9 @@ $$
 \qquad i\ne j.
 $$
 
-That set of rules defines a Clifford algebra with signature $(3,0,1)$. For the dual projective model, you may see it written as $\mathbf P(\mathbb R^*_{3,0,1})$. The notation is not the important part for now. The important part is that $\mathbf e_0^2=0$ lets the algebra handle translations and parallel geometry without adding another separate system.
+That set of rules defines a Clifford algebra with signature $(3,0,1)$. Wait, what is a Clifford algebra again? It is a mathematical structure that generalizes things such as complex numbers and quaternions. For the dual projective model, you may see it written as $\mathbf P(\mathbb R^*_{3,0,1})$. The notation looks serious, but the main point for us is simpler: because $\mathbf e_0^2=0$, the algebra can handle translations and parallel geometry without adding another separate system. This is the useful part.
 
-Because we have four basis vectors, there are $2^4=16$ possible basis blades. Here they are:
+Because we have four basis vectors, there are $2^4=16$ possible basis blades. Let us list them:
 
 | Grade | Basis blades | PGA interpretation |
 |:---:|---|---|
@@ -326,11 +396,11 @@ Because we have four basis vectors, there are $2^4=16$ possible basis blades. He
 | 3 | $\mathbf e_{123},\mathbf e_{032},\mathbf e_{013},\mathbf e_{021}$ | points |
 | 4 | $\mathbf e_{0123}$ | pseudoscalar |
 
-Any PGA object can be written as a sum of these blades. See the pattern in the last column: in this dual model, grade 1 represents planes, grade 2 represents lines, and grade 3 represents points. This is the part that felt strange a few paragraphs ago.
+Any PGA object can be written as a sum of these blades. Look at the last column. In this dual model, grade 1 represents planes, grade 2 represents lines, and grade 3 represents points. This is the part that felt strange a few paragraphs ago. Now we can see where it comes from.
 
 ### Part IV: planes, lines, points, and volumes
 
-Now let's connect the table to equations that we already know.
+Now let's connect the table to equations that we already know. The goal is not to invent new geometry. It is to write familiar geometry in the PGA language.
 
 #### A plane
 
@@ -356,18 +426,18 @@ $$
 L=\pi_1\wedge\pi_2.
 $$
 
-Since a line is the outer product of two grade-1 objects, it becomes a grade-2 object, or a bivector. In coordinates, we can write it as
+Since a line comes from two plane vectors, it becomes a grade-2 object, or a bivector. In coordinates, we can write it as
 
 $$
 L=v_x\mathbf e_{23}+v_y\mathbf e_{31}+v_z\mathbf e_{12}
 +m_x\mathbf e_{01}+m_y\mathbf e_{02}+m_z\mathbf e_{03}.
 $$
 
-The first three numbers, $\mathbf v=(v_x,v_y,v_z)$, tell us the line direction. The other three numbers, collected in $\mathbf m$, tell us where the line sits relative to the origin. Together, $(\mathbf v,\mathbf m)$ are called **Plücker coordinates**. A valid line satisfies $\mathbf v\cdot\mathbf m=0$.
+The first three numbers, $\mathbf v=(v_x,v_y,v_z)$, tell us the line direction. The other three numbers, collected in $\mathbf m$, tell us where the line sits relative to the origin. Together, $(\mathbf v,\mathbf m)$ are called **Plücker coordinates**. For the line to be valid, they must satisfy $\mathbf v\cdot\mathbf m=0$.
 
 #### A point
 
-Next, a point $(x,y,z)$ becomes a grade-3 object:
+What about a point? In this dual PGA model, a point $(x,y,z)$ becomes a grade-3 object:
 
 $$
 P=\mathbf e_{123}
@@ -382,7 +452,7 @@ $$
 \pi\wedge P=(ax+by+cz+d)\,\mathbf e_{0123}.
 $$
 
-Look at the part inside the brackets: it is our old plane equation again. Therefore, $P$ lies on $\pi$ exactly when
+Look at the part inside the brackets. It is our old plane equation again. Therefore, $P$ lies on $\pi$ exactly when
 
 $$
 \pi\wedge P=0.
@@ -394,19 +464,19 @@ Nice, right? We can check the point-plane relation directly, without first extra
 
 Wait, if a grade-3 object is a point here, where did the volume go?
 
-In ordinary 3D algebra, $\mathbf a\wedge\mathbf b\wedge\mathbf c$ represents a signed volume. PGA uses a four-dimensional homogeneous algebra, so its highest-grade element is instead
+In ordinary 3D algebra, $\mathbf a\wedge\mathbf b\wedge\mathbf c$ represents a signed volume. In PGA, we use a four-dimensional homogeneous algebra, so its highest-grade element is instead
 
 $$
 I=\mathbf e_{0123}.
 $$
 
-We can still calculate volumes using determinants and joins. We only need to remember the model that we are working in: a grade-3 element in this dual PGA model represents a **point**, not a solid object. So, grade and physical dimension do not always mean the same thing.
+We can still calculate volumes using determinants and joins. We only need to remember which model we are using: a grade-3 element in this dual PGA model represents a **point**, not a solid object. So, grade and physical dimension do not always mean the same thing.
 
 ### Part V: a small example
 
 Enough definitions. Let's use them.
 
-Start with the planes $x=0$ and $y=0$:
+Start with the two coordinate planes $x=0$ and $y=0$:
 
 $$
 \pi_x=\mathbf e_1 \quad (x=0),
@@ -437,7 +507,7 @@ P_h
 \end{aligned}
 $$
 
-The result is exactly the PGA form of the point $(0,0,h)$. We started with three familiar plane equations and reached their common point using the same outer-product operation twice.
+The result is exactly the PGA form of the point $(0,0,h)$. We started with three familiar plane equations and reached their common point using the same outer-product operation twice. This is the kind of calculation that PGA is trying to make easier to read.
 
 We can also go in the other direction. Given two points $P$ and $Q$, their join
 
@@ -451,53 +521,72 @@ $$
 \pi=P\vee Q\vee R
 $$
 
-we get the plane through all three points.
+then we get the plane through all three points.
 
 Of course, a computer still stores numbers and does arithmetic. PGA does not change that. What changes is how we organise the calculation: the equations can follow the geometry more closely, instead of switching formulas every time the object changes.
 
-## 5. A quick look at PGA in computer vision
+## 5. A small robotics example: moving an object
 
-Now, where can we use this in electrical engineering? One example is computer vision.
+Now, let's use PGA in a robotics example. Imagine that a robot needs to move a rigid object. The robot wants to rotate the object around the $z$-axis and translate it to a new position.
 
-Think about a simple pinhole camera. A 3D point, the camera centre, and the point that appears in the image all lie on the same ray. Let
-
-- $C$ be the camera centre;
-- $X$ be a world point; and
-- $\pi_{\mathrm{img}}$ be the image plane.
-
-First, connect $C$ and $X$. In PGA language, we take their join to make the viewing ray:
+In the usual matrix notation, we might write
 
 $$
-L=C\vee X.
+\mathbf x'=R_z(\theta)\mathbf x+\mathbf t,
 $$
 
-Next, intersect the ray with the image plane:
+where $R_z(\theta)$ is a rotation matrix and $\mathbf t=(t_x,t_y,t_z)^\mathsf T$ is a translation vector. This works well, but rotation and translation appear as two separate operations.
+
+In PGA, we can combine them into one **motor**. Using the same rotation convention as before, the rotor for a rotation of $\theta$ around the $z$-axis is
 
 $$
-x=L\wedge\pi_{\mathrm{img}}.
+R=\cos\frac{\theta}{2}+\sin\frac{\theta}{2}\mathbf e_{12}.
 $$
 
-![Pinhole projection expressed as a join and a meet](/images/posts/projective-geometric-algebra/camera-projection.svg)
-
-*Camera projection in two geometric steps: join the camera centre to the 3D point, then intersect the ray with the image plane.*
-
-You have probably seen the same projection written with a camera matrix:
+The translator for a translation $\mathbf t$ is
 
 $$
-\lambda\mathbf x=K[R\mid\mathbf t]\mathbf X.
+T=1-\frac{1}{2}
+\left(t_x\mathbf e_{01}+t_y\mathbf e_{02}+t_z\mathbf e_{03}\right).
 $$
 
-Does PGA make the camera matrix useless? Of course not. The matrix form is still very useful, especially when we estimate parameters from data. PGA also does not magically remove calibration errors, sensor noise, or optimization (unfortunately :D).
-
-What PGA gives us is another way to organise the geometry around those calculations: rays, image planes, 3D lines, camera motion, and their intersections.
-
-For example, suppose we write a camera motion as a motor $M$. The same operation
+The motor is the product
 
 $$
-X'=MX\widetilde M
+M=TR.
 $$
 
-can move a landmark point, a detected 3D line, or a reference plane. This can be useful when a robot works with several types of geometric features at the same time.
+Why $TR$? The rightmost operation acts first. So $R$ rotates the object, and $T$ translates the rotated object. If we reverse the order, we generally get a different motion.
+
+Now take any PGA object $X$: a point, a line, or a plane. We move it using the same sandwich operation:
+
+$$
+X'=MX\widetilde M.
+$$
+
+The tilde means that we take the reverse of the motor. The important idea is that we do not need a separate formula for each type of object. The same $M$ moves all of them.
+
+Let's use numbers. Suppose the robot rotates an object by $90^\circ$ around the $z$-axis and then translates it by
+
+$$
+\mathbf t=(2,1,0).
+$$
+
+Then
+
+$$
+R=\frac{\sqrt2}{2}+\frac{\sqrt2}{2}\mathbf e_{12},
+\qquad
+T=1-\mathbf e_{01}-\frac12\mathbf e_{02},
+$$
+
+and the combined motion is $M=TR$. A point initially at $(1,0,0)$ first becomes $(0,1,0)$ after the rotation. The translation then gives
+
+$$
+(0,1,0)+(2,1,0)=(2,2,0).
+$$
+
+So, in ordinary coordinates, we would say that the point moved from $(1,0,0)$ to $(2,2,0)$. In PGA, we use one motor to describe the same motion. If the object is represented by many points, lines, or planes, the same motor moves all of them together, so their relative positions are preserved.
 
 ## 6. What have we learned?
 
@@ -509,7 +598,7 @@ Okay, that was quite a lot of new notation. Let's collect the main ideas:
 4. The geometric product combines measurement with direction and orientation.
 5. In dual 3D PGA, planes, lines, and points are represented by grades 1, 2, and 3.
 6. Motors move different geometric objects using the same sandwich operation.
-7. Camera projection can be read as a join followed by a meet.
+7. A motor can combine rotation and translation in one operation.
 
 The main message is not that PGA replaces linear algebra. PGA is built from linear algebra. We still store coefficients, multiply numbers, and solve equations.
 
