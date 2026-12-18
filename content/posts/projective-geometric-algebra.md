@@ -1,5 +1,5 @@
 ---
-title: "Let's learn a bit about projective geometry algebra"
+title: "What is projective geometry algebra?"
 date: 2026-12-13
 author: "Hilton Tnunay"
 description: "An overview of projective geometric algebra."
