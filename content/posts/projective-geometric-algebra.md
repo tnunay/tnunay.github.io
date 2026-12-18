@@ -15,7 +15,7 @@ cover:
     hiddenInSingle: true
 ---
 
-It is been a while since I wrote an non-scientific article. I want to share a topic that I have been learning recently, which I thought will help people (at least me) formulate problems in computer vision and robotics in a more intuitive way (or more complicated maybe :D).
+It is been a while since I wrote an non-scientific article. I want to share a topic that I have been learning quite intense recently, which I thought will help people (at least me) formulate problems in computer vision and robotics in a more intuitive way (or more complicated maybe :D).
 
 The topic I want to share in this post is **projective geometric algebra**, or **PGA** for short. The main idea is quite simple: we want an easier way to describe points, lines, planes, and motion without changing tools every few steps.
 
@@ -43,6 +43,8 @@ See the pictures below
 ![Point, line, plane, and oriented volume](/images/posts/projective-geometric-algebra/geometric-primitives.svg)
 
 *These objects differ in how many directions they cover: none for a point, one for a line, two for a plane, and three for a volume.*
+
+Personally, one thing that motivates me to learn PGA is that we can add or multiply two (or more) geometric objects and still get another meaningful geometric object. Let me take a small step back to elementary or high school. We were taught that we cannot add two apples and three lions because they are different objects (or do not have the same unit). But, what if we can combine them while keeping track of each object's type? This is basically what PGA does. It allows us to combine geometric objects while the algebra keeps track of what each object is.
 
 ## 2. What do we know so far about geometric objects?
 
@@ -262,7 +264,7 @@ $$
 \text{line}\wedge\text{plane}=\text{point}.
 $$
 
-Let's make this concrete. A Cartesian plane
+For example, consider a Cartesian plane
 
 $$
 ax+by+cz+d=0
@@ -353,9 +355,9 @@ rotates a point, line, or plane by $\theta$ around the $z$-axis. The same motor 
 
 If you have seen unit dual quaternions, a motor is closely related to them. To combine two motions, we multiply their motors. The nice part is that the same form can move a point, a line, or a plane. We do not need one transformation rule for each type of object.
 
-![Meet, join, and rigid transformation operations](/images/posts/projective-geometric-algebra/operations.svg)
+![Four examples of meet and join in dual 3D PGA, with blue inputs and orange results](/images/posts/projective-geometric-algebra/operations.svg)
 
-*The outer product takes us from planes to lines to points. The join goes the other way. A motor moves these objects using the same form.*
+*Blue represents the inputs; orange represents the result. The meet finds their intersection. The join finds the line or plane containing both inputs. Each panel shows a separate example.*
 
 ### Part III: the formal definition
 
@@ -400,17 +402,17 @@ Any PGA object can be written as a sum of these blades. Look at the last column.
 
 ### Part IV: planes, lines, points, and volumes
 
-Now let's connect the table to equations that we already know. The goal is not to invent new geometry. It is to write familiar geometry in the PGA language.
+Now let's connect the table to equations that we already know. The goal is not to invent new geometry. It is to write familiar geometry in the PGA language. We have talked a little bit earlier about planes, lines, and points. Let's write them in PGA form.
 
 #### A plane
 
 We usually write a Cartesian plane as
 
 $$
-ax+by+cz+d=0
+ax+by+cz+d=0.
 $$
 
-In PGA, we put the same four coefficients into one vector:
+In PGA, we can write the same four coefficients into one vector:
 
 $$
 \pi=d\mathbf e_0+a\mathbf e_1+b\mathbf e_2+c\mathbf e_3.
@@ -433,7 +435,9 @@ L=v_x\mathbf e_{23}+v_y\mathbf e_{31}+v_z\mathbf e_{12}
 +m_x\mathbf e_{01}+m_y\mathbf e_{02}+m_z\mathbf e_{03}.
 $$
 
-The first three numbers, $\mathbf v=(v_x,v_y,v_z)$, tell us the line direction. The other three numbers, collected in $\mathbf m$, tell us where the line sits relative to the origin. Together, $(\mathbf v,\mathbf m)$ are called **Plücker coordinates**. For the line to be valid, they must satisfy $\mathbf v\cdot\mathbf m=0$.
+The first three numbers, $\mathbf v=(v_x,v_y,v_z)$, tell us the line direction. The other three numbers, collected in $\mathbf m$, tell us where the line sits relative to the origin. Together, $(\mathbf v,\mathbf m)$ are called **Plücker coordinates**. For the line to be valid, they must satisfy $\mathbf v\cdot\mathbf m=0$. 
+
+FYI, Plücker coordinates are a classical way to describe lines in 3D. In PGA, they appear naturally as the coefficients of a bivector. I have been very interested in Plücker coordinates since I first learned about them in a robotics course. They are very useful for describing lines, but they can be a bit tricky to work with. PGA makes them more intuitive by connecting them to planes and points.
 
 #### A point
 
@@ -449,7 +453,12 @@ $$
 Now let's test whether this point lies on a plane. Their outer product gives
 
 $$
-\pi\wedge P=(ax+by+cz+d)\,\mathbf e_{0123}.
+\begin{aligned}
+\pi\wedge P
+&=(d\mathbf e_0+a\mathbf e_1+b\mathbf e_2+c\mathbf e_3)\wedge(\mathbf e_{123}+x\mathbf e_{032}+y\mathbf e_{013}+z\mathbf e_{021})\cr
+&=d\mathbf e_{0123}+ax\mathbf e_{0123}+by\mathbf e_{0123}+cz\mathbf e_{0123}\cr
+&=(ax+by+cz+d)\mathbf e_{0123}.
+\end{aligned}
 $$
 
 Look at the part inside the brackets. It is our old plane equation again. Therefore, $P$ lies on $\pi$ exactly when
@@ -458,7 +467,7 @@ $$
 \pi\wedge P=0.
 $$
 
-Nice, right? We can check the point-plane relation directly, without first extracting the coordinates and sending them to a different formula.
+Nice, right? We can check the point-plane relation directly, without first extracting the coordinates and sending them to a different formula. I hope you get what I meant earlier :D
 
 #### What about volume?
 
@@ -472,9 +481,9 @@ $$
 
 We can still calculate volumes using determinants and joins. We only need to remember which model we are using: a grade-3 element in this dual PGA model represents a **point**, not a solid object. So, grade and physical dimension do not always mean the same thing.
 
-### Part V: a small example
+### Part V: quick example
 
-Enough definitions. Let's use them.
+Let's see how this works in practice.
 
 Start with the two coordinate planes $x=0$ and $y=0$:
 
@@ -525,9 +534,11 @@ then we get the plane through all three points.
 
 Of course, a computer still stores numbers and does arithmetic. PGA does not change that. What changes is how we organise the calculation: the equations can follow the geometry more closely, instead of switching formulas every time the object changes.
 
-## 5. A small robotics example: moving an object
+## 5. Application in robotics
 
-Now, let's use PGA in a robotics example. Imagine that a robot needs to move a rigid object. The robot wants to rotate the object around the $z$-axis and translate it to a new position.
+As I am a researcher in robotics, let me show you how PGA can be applied in robotics. 
+
+Imagine that a robot needs to move a rigid object. The robot wants to rotate the object around the $z$-axis and translate it to a new position.
 
 In the usual matrix notation, we might write
 
@@ -542,6 +553,7 @@ In PGA, we can combine them into one **motor**. Using the same rotation conventi
 $$
 R=\cos\frac{\theta}{2}+\sin\frac{\theta}{2}\mathbf e_{12}.
 $$
+*Wait, what is $e_{12}$?* It is the bivector that represents the $z$-axis. The rotor $R$ rotates an object around that axis by $\theta$. The half-angle $\theta/2$ comes from the sandwich operation $RX\widetilde R$, which rotates the object $X$ by $\theta$. What if we want to rotate around a different axis? We can use a different bivector. For example, $\mathbf e_{23}$ represents the $x$-axis, and $\mathbf e_{31}$ represents the $y$-axis.
 
 The translator for a translation $\mathbf t$ is
 
@@ -549,6 +561,10 @@ $$
 T=1-\frac{1}{2}
 \left(t_x\mathbf e_{01}+t_y\mathbf e_{02}+t_z\mathbf e_{03}\right).
 $$
+
+*What is $\mathbf e_{01}$?* It is the bivector that represents the $x$-axis. Why not use $\mathbf e_{23}$ as in rotation? Because in translation, we are dealing with the origin and the direction of the translation, not the orientation of the object being translated.
+
+The translator $T$ translates an object by $\mathbf t$. The factor of $1/2$ comes from the sandwich operation $TX\widetilde T$, which translates the object $X$ by $\mathbf t$. If we want to translate along a different axis, we can use a different bivector. For example, $\mathbf e_{02}$ represents the $y$-axis, and $\mathbf e_{03}$ represents the $z$-axis.
 
 The motor is the product
 
@@ -588,9 +604,25 @@ $$
 
 So, in ordinary coordinates, we would say that the point moved from $(1,0,0)$ to $(2,2,0)$. In PGA, we use one motor to describe the same motion. If the object is represented by many points, lines, or planes, the same motor moves all of them together, so their relative positions are preserved.
 
+*How if we want to rotate and translate a plane?* The same motor $M$ works. For example, consider the plane $z=0$, which is represented in PGA by
+
+$$
+\pi_0=\mathbf e_3.
+$$
+
+Then, the rotated plane can be computed as
+
+$$
+\pi' = M\pi_0\widetilde M.
+$$ 
+
+As an example, if we rotate the plane $z=0$ by $90^\circ$ around the $z$-axis and then translate it by $\mathbf t=(2,1,0)$, we can compute the new plane $\pi'$ using the same motor $M$. The result will be a new plane that has been rotated and translated accordingly.
+
+I know this is a lot of new notation and ideas. I will talk one by one about the details in the future posts. For now, I hope you can see the main idea: PGA gives us a unified way to describe geometry and motion. We can represent points, lines, and planes in one algebra, and we can manipulate them using motors that combine rotation and translation.
+
 ## 6. What have we learned?
 
-Okay, that was quite a lot of new notation. Let's collect the main ideas:
+Great, that was quite a lot of new notation. Let's summarise the main ideas:
 
 1. Homogeneous coordinates help us handle parallel geometry without extra special cases.
 2. Scalars, vectors, bivectors, trivectors, and the pseudoscalar are grades of one algebra.
@@ -600,9 +632,11 @@ Okay, that was quite a lot of new notation. Let's collect the main ideas:
 6. Motors move different geometric objects using the same sandwich operation.
 7. A motor can combine rotation and translation in one operation.
 
-The main message is not that PGA replaces linear algebra. PGA is built from linear algebra. We still store coefficients, multiply numbers, and solve equations.
+PGA does not replace linear algebra. PGA is built from linear algebra. We still store coefficients, multiply numbers, and solve equations.
 
-The difference is in how we talk about the geometry. A plane can meet another plane to make a line. A line can meet a plane to make a point. A motor can move all of them using the same form. The notation takes some time to get used to (I am also still learning it), but once it starts to click, the equations can look much closer to the geometry that we have in mind.
+The difference is in how we talk about the geometry. A plane can meet another plane to make a line. A line can meet a plane to make a point. A motor can move all of them using the same form.
+
+Should you have questions, comments, or suggestions, please feel free to reach out to me. I would love to hear your thoughts and experiences with PGA.
 
 ## References and further reading
 
