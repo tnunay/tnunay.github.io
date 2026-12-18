@@ -2,8 +2,8 @@
 title: "Let's know a bit about projective geometry algebra"
 date: 2026-12-13
 author: "Hilton Tnunay"
-description: "A casual introduction to projective geometric algebra for electrical-engineering students."
-summary: "Planes, lines, points, and rigid motions in one algebraic language—with a concrete robotics example."
+description: "An overview of projective geometric algebra."
+summary: "Planes, lines, points, and rigid motions in one algebraic expression."
 tags: ["projective geometric algebra", "geometry", "linear algebra", "robotics"]
 draft: false
 math: true
